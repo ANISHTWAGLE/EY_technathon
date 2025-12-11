@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.A.R.A.N.G. - Tata Capital Loan Assistant</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    min-height: 100vh;
+    background: #001429;
+    background-image: radial-gradient(circle at 70% 20%, rgba(0, 122, 255, 0.25) 0%, rgba(0,0,0,0) 40%),
+                      radial-gradient(circle at 10% 70%, rgba(0, 122, 255, 0.2) 0%, rgba(0,0,0,0) 40%);
+    color: #fff;
+    padding: 10px 30px;
+}
+
+/* 🌟 Branding */
+.brand-header {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 10px;
+    animation: fadeIn 1s ease;
+}
+
+.brand-header h1 {
+    font-size: 3.2em;
+    font-weight: 800;
+    color: #00A8FF;
+    letter-spacing: 4px;
+}
+
+.brand-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-title h1 {
+    margin: 0;
+}
+
+.tagline-inline {
+    font-size: 1.6em;
+    opacity: 0.85;
+    color: #00A8FF;
+    font-weight: 600;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.tagline {
+    font-size: 1.1em;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 15px;
+}
+
+.stat-item {
+    background: rgba(0,102,204,0.15);
+    border: 1px solid rgba(0,102,204,0.25);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 0.9em;
+}
+
+/* 🔹 Layout */
+.demo-container {
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* 💬 Chat Box */
+.chat-wrapper {
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(0,122,255,0.25);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+    height: 700px;
+    box-shadow: 0 0 30px rgba(0,122,255,0.2);
+}
+
+.chat-custom-header {
+    background: rgba(0,122,255,0.2);
+    border-bottom: 1px solid rgba(0,122,255,0.25);
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-custom-header h2 {
+    font-size: 1.2em;
+    color: #fff;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    background: #19FF94;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #19FF94;
+    animation: pulse 2s infinite;
+}
+
+.active-stage {
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(0,122,255,0.28);
+    font-size: 0.75em;
+}
+
+/* 🔹 iFrame */
+.chat-iframe-container {
+    width: 100%;
+    height: calc(100% - 60px);
+}
+
+.chat-iframe-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #ffffff !important;
+    filter: none;
+}
+
+.chat-iframe-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 122, 255, 0.15);
+    pointer-events: none;
+    backdrop-filter: saturate(1.2);
+    border-radius: inherit;
+}
+
+/* 📊 Sidebar Cards */
+.metric-card {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(0,122,255,0.25);
+    border-radius: 18px;
+    padding: 22px;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0,122,255,0.12);
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-content {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 20px;
+    align-items: center;
+}
+
+.metric-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-card canvas {
+    display: block;
+}
+
+.metric-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 40px rgba(0,122,255,0.3);
+}
+
+.metric-label {
+    font-size: 0.75em;
+    opacity: 0.6;
+    text-transform: uppercase;
+}
+
+.metric-value {
+    font-size: 2.4em;
+    margin: 8px 0;
+    background: linear-gradient(135deg, #00A8FF, #1E90FF);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+}
+
+.metric-change {
+    font-size: 0.9em;
+    color: #19FF94;
+}
+
+/* 🤖 Agent Panel */
+.agent-panel {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(0,122,255,0.25);
+    border-radius: 18px;
+    padding: 18px;
+    color: #fff;
+}
+
+.agent-list {
+    max-height: 280px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.agent-item {
+    background: rgba(0,122,255,0.15);
+    border: 1px solid rgba(0,122,255,0.18);
+    padding: 10px;
+    display: flex;
+    gap: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: 0.2s ease;
+}
+
+.agent-item:hover {
+    background: rgba(0,122,255,0.3);
+    transform: translateX(5px);
+}
+
+.agent-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #19FF94;
+    animation: pulse 2s infinite;
+}
+
+.agent-dot.inactive {
+    background: #666;
+    animation: none;
+}
+
+/* Footer */
+.footer {
+    margin-top: 40px;
+    opacity: 0.6;
+    text-align: center;
+    font-size: 0.85em;
+}
+
+/* 🔥 Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; transform: scale(0.9); }
+}
+    </style>
+</head>
+<body>
+    <!-- Branded Header -->
+    <div class="brand-header">
+       <div class="brand-title">
+    <h1>T.A.R.A.N.G.</h1>
+    <span class="tagline-inline">Tata Agentic Response & Negotiation Gateway</span>
+</div>
+        <div class="tagline"> 12 AI Agents • From "Hello" to "Approved" in Minutes</div>
+    </div>
+
+    <!-- Main Demo Container -->
+    <div class="demo-container">
+        <!-- Chat Widget Section -->
+        <div class="chat-wrapper">
+            <!-- Custom Header Above Widget -->
+            <div class="chat-custom-header">
+                <h2>
+                    <span class="status-dot"></span>
+                    Live Loan Assistant
+                </h2>
+                <div class="active-stage" id="stageIndicator">
+                    Stage: ENGAGE
+                </div>
+            </div>
+
+            <!-- Relevance AI Chat Embed -->
+            <div class="chat-iframe-container">
+                <iframe
+  src="https://app.relevanceai.com/agents/f1db6c/85801b3fa98b-4c02-b635-ade386ce5461/70148284-6dbf-44cd-b07e-58cc6811c708/embed-chat?hide_tool_steps=false&hide_file_uploads=false&hide_conversation_list=false&bubble_style=agent&primary_color=%23685FFF&bubble_icon=pd%2Fchat&input_placeholder_text=Type+your+message...&hide_logo=false&hide_description=false"
+  width="100%"
+  height="100%"
+  frameborder="0"
+  allow="microphone; camera; clipboard-read; clipboard-write; autoplay; encrypted-media *"
+  style="border: none;"
+></iframe>
+            </div>
+        </div>
+
+        <!-- Metrics Sidebar -->
+        <div class="metrics-sidebar">
+            <!-- Conversion Rate -->
+            <div class="metric-card">
+                <div class="metric-content">
+                    <div class="metric-info">
+                        <div class="metric-label">Conversion Rate</div>
+                        <div class="metric-value">20%</div>
+                        <div class="metric-change">↑ 150% improvement from 8%</div>
+                    </div>
+                    <canvas id="conversionChart" width="280" height="80"></canvas>
+                </div>
+            </div>
+
+            <!-- Processing Time -->
+            <div class="metric-card">
+                <div class="metric-content">
+                    <div class="metric-info">
+                        <div class="metric-label">Processing Time</div>
+                        <div class="metric-value">15 min</div>
+                        <div class="metric-change">↓ 99% faster (was 4-6 days)</div>
+                    </div>
+                    <canvas id="processingChart" width="280" height="80"></canvas>
+                </div>
+            </div>
+
+            <!-- Revenue Potential -->
+            <div class="metric-card">
+                <div class="metric-content">
+                    <div class="metric-info">
+                        <div class="metric-label">Monthly Revenue Potential</div>
+                        <div class="metric-value">₹10.5K Cr</div>
+                        <div class="metric-change">↑ 2.5x increase (from ₹4.2K Cr)</div>
+                    </div>
+                    <canvas id="revenueChart" width="280" height="80"></canvas>
+                </div>
+            </div>
+
+            <!-- Agent Status Panel -->
+            <div class="agent-panel">
+                <h3> Active Agents (12 Total)</h3>
+                <div class="agent-list">
+                    <div class="agent-item">
+                        <div class="agent-dot"></div>
+                        <span>Master Orchestrator</span>
+                    </div>
+                    <div class="agent-item">
+                        <div class="agent-dot"></div>
+                        <span>Engagement Agent</span>
+                    </div>
+                    <div class="agent-item">
+                        <div class="agent-dot inactive"></div>
+                        <span>Personalization Agent</span>
+                    </div>
+                    <div class="agent-item">
+                        <div class="agent-dot inactive"></div>
+                        <span>Sentiment Analysis Agent</span>
+                    </div>
+                    <div class="agent-item">
+                        <div class="agent-dot inactive"></div>
+                        <span>Credit Assessment Agent</span>
+                    </div>
+                    <div class="agent-item">
+                        <div class="agent-dot inactive"></div>
+                        <span>Document Verification Agent</span>
+                    </div>
+                    <div class="agent-item">
+                        <div class="agent-dot inactive"></div>
+                        <span>KYC Agent</span>
+                    </div>
+                    <div class="agent-item">
+                        <div class="agent-dot inactive"></div>
+                        <span>Underwriting Agent</span>
+                    </div>
+                    <div class="agent-item">
+                        <div class="agent-dot inactive"></div>
+                        <span>Product Recommendation Agent</span>
+                    </div>
+                    <div class="agent-item">
+                        <div class="agent-dot inactive"></div>
+                        <span>Objection Handling Agent</span>
+                    </div>
+                    <div class="agent-item">
+                        <div class="agent-dot inactive"></div>
+                        <span>Terms Negotiation Agent</span>
+                    </div>
+                    <div class="agent-item">
+                        <div class="agent-dot inactive"></div>
+                        <span>Finalization Agent</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+         
+        <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.8;">
+            Made by Capital Catalysts
+        </p>
+    </div>
+
+    <script>
+        // Simulate agent activation over time
+        const agents = document.querySelectorAll('.agent-dot');
+        const stageIndicator = document.getElementById('stageIndicator');
+        const stages = ['ENGAGE', 'PERSONALIZE', 'ANALYZE', 'VERIFY', 'FINALIZE'];
+        
+        let currentAgent = 0;
+        let currentStage = 0;
+
+        // Activate agents progressively
+        const agentActivation = setInterval(() => {
+            if (currentAgent < agents.length) {
+                agents[currentAgent].classList.remove('inactive');
+                currentAgent++;
+            } else {
+                clearInterval(agentActivation);
+            }
+        }, 5000); // Changed from 2500 to 5000 (slower)
+
+        // Update stage indicator
+        const stageUpdate = setInterval(() => {
+            if (currentStage < stages.length - 1) {
+                currentStage++;
+                stageIndicator.textContent = `Stage: ${stages[currentStage]}`;
+            } else {
+                clearInterval(stageUpdate);
+            }
+        }, 15000); // Changed from 8000 to 15000 (slower)
+
+        // ========================
+        // ANIMATED CHARTS
+        // ========================
+        
+        // Chart 1: Conversion Rate - Area Chart
+        const conversionCanvas = document.getElementById('conversionChart');
+        const conversionCtx = conversionCanvas.getContext('2d');
+        
+        const conversionData = [8, 9, 10, 11, 12, 14, 15, 16, 18, 20];
+        let conversionFrame = 0;
+        let conversionDelay = 0;
+        
+        function drawConversionChart() {
+            conversionCtx.clearRect(0, 0, 280, 80);
+            
+            const maxVal = 25;
+            const step = 280 / (conversionData.length - 1);
+            
+            // Create gradient
+            const gradient = conversionCtx.createLinearGradient(0, 0, 0, 80);
+            gradient.addColorStop(0, 'rgba(0, 168, 255, 0.6)');
+            gradient.addColorStop(1, 'rgba(0, 168, 255, 0.05)');
+            
+            // Draw area
+            conversionCtx.beginPath();
+            conversionCtx.moveTo(0, 80);
+            conversionData.forEach((val, i) => {
+                const x = i * step;
+                const y = 80 - (val / maxVal) * 70;
+                if (i === 0) conversionCtx.lineTo(x, y);
+                else conversionCtx.lineTo(x, y);
+            });
+            conversionCtx.lineTo(280, 80);
+            conversionCtx.fillStyle = gradient;
+            conversionCtx.fill();
+            
+            // Draw glow line
+            conversionCtx.beginPath();
+            conversionData.forEach((val, i) => {
+                const x = i * step;
+                const y = 80 - (val / maxVal) * 70;
+                if (i === 0) conversionCtx.moveTo(x, y);
+                else conversionCtx.lineTo(x, y);
+            });
+            conversionCtx.strokeStyle = '#00A8FF';
+            conversionCtx.lineWidth = 2;
+            conversionCtx.shadowBlur = 15;
+            conversionCtx.shadowColor = '#00A8FF';
+            conversionCtx.stroke();
+            
+            // Animate point (slower)
+            conversionDelay++;
+            if (conversionDelay % 3 === 0) { // Update every 3 frames
+                conversionFrame++;
+            }
+            const currentPoint = conversionFrame % conversionData.length;
+            const x = currentPoint * step;
+            const y = 80 - (conversionData[currentPoint] / maxVal) * 70;
+            
+            conversionCtx.beginPath();
+            conversionCtx.arc(x, y, 4, 0, Math.PI * 2);
+            conversionCtx.fillStyle = '#19FF94';
+            conversionCtx.shadowBlur = 20;
+            conversionCtx.shadowColor = '#19FF94';
+            conversionCtx.fill();
+            
+            requestAnimationFrame(drawConversionChart);
+        }
+        
+        // Chart 2: Processing Time - Declining Curve with Animated Figure
+        const processingCanvas = document.getElementById('processingChart');
+        const processingCtx = processingCanvas.getContext('2d');
+        
+        // Curve data points (from high to low)
+        const processingCurve = [
+            { x: 0, y: 10, label: '4-6 days' },
+            { x: 40, y: 15 },
+            { x: 80, y: 25 },
+            { x: 120, y: 40 },
+            { x: 160, y: 55 },
+            { x: 200, y: 65 },
+            { x: 240, y: 70 },
+            { x: 280, y: 72, label: '15 min' }
+        ];
+        
+        let figurePosition = 0;
+        const totalSteps = 240; // Slower animation
+        
+        function drawProcessingChart() {
+            processingCtx.clearRect(0, 0, 280, 80);
+            
+            // Draw the declining curve
+            const gradient = processingCtx.createLinearGradient(0, 0, 280, 80);
+            gradient.addColorStop(0, 'rgba(255, 107, 107, 0.6)');
+            gradient.addColorStop(0.5, 'rgba(255, 193, 7, 0.5)');
+            gradient.addColorStop(1, 'rgba(25, 255, 148, 0.6)');
+            
+            // Fill area under curve
+            processingCtx.beginPath();
+            processingCtx.moveTo(0, 80);
+            processingCurve.forEach(point => {
+                processingCtx.lineTo(point.x, point.y);
+            });
+            processingCtx.lineTo(280, 80);
+            processingCtx.closePath();
+            processingCtx.fillStyle = gradient;
+            processingCtx.globalAlpha = 0.3;
+            processingCtx.fill();
+            processingCtx.globalAlpha = 1;
+            
+            // Draw the glowing curve line
+            processingCtx.beginPath();
+            processingCurve.forEach((point, i) => {
+                if (i === 0) processingCtx.moveTo(point.x, point.y);
+                else processingCtx.lineTo(point.x, point.y);
+            });
+            processingCtx.strokeStyle = '#00A8FF';
+            processingCtx.lineWidth = 3;
+            processingCtx.shadowBlur = 20;
+            processingCtx.shadowColor = '#00A8FF';
+            processingCtx.stroke();
+            
+            // Calculate figure position on curve
+            const progress = Math.min(figurePosition / totalSteps, 1);
+            const curveIndex = progress * (processingCurve.length - 1);
+            const lowerIndex = Math.floor(curveIndex);
+            const upperIndex = Math.min(lowerIndex + 1, processingCurve.length - 1);
+            const t = curveIndex - lowerIndex;
+            
+            // Interpolate position
+            const figureX = processingCurve[lowerIndex].x + 
+                           (processingCurve[upperIndex].x - processingCurve[lowerIndex].x) * t;
+            const figureY = processingCurve[lowerIndex].y + 
+                           (processingCurve[upperIndex].y - processingCurve[lowerIndex].y) * t;
+            
+            // Draw animated sliding figure (simple rocket/arrow shape)
+            processingCtx.save();
+            processingCtx.translate(figureX, figureY);
+            
+            // Calculate angle based on curve slope
+            const angle = Math.atan2(
+                processingCurve[upperIndex].y - processingCurve[lowerIndex].y,
+                processingCurve[upperIndex].x - processingCurve[lowerIndex].x
+            );
+            processingCtx.rotate(angle);
+            
+            // Draw rocket/slider
+            processingCtx.shadowBlur = 15;
+            processingCtx.shadowColor = '#19FF94';
+            
+            // Body
+            processingCtx.fillStyle = '#19FF94';
+            processingCtx.beginPath();
+            processingCtx.moveTo(8, 0);
+            processingCtx.lineTo(-4, -4);
+            processingCtx.lineTo(-4, 4);
+            processingCtx.closePath();
+            processingCtx.fill();
+            
+            // Trail particles
+            for (let i = 0; i < 3; i++) {
+                processingCtx.beginPath();
+                processingCtx.arc(-8 - i * 4, 0, 2 - i * 0.5, 0, Math.PI * 2);
+                processingCtx.fillStyle = `rgba(25, 255, 148, ${0.6 - i * 0.2})`;
+                processingCtx.fill();
+            }
+            
+            processingCtx.restore();
+            
+            // Draw labels
+            processingCtx.shadowBlur = 0;
+            processingCtx.fillStyle = '#FF6B6B';
+            processingCtx.font = 'bold 10px Segoe UI';
+            processingCtx.fillText('BEFORE', 10, 22);
+            
+            processingCtx.fillStyle = '#19FF94';
+            processingCtx.font = 'bold 10px Segoe UI';
+            processingCtx.textAlign = 'right';
+            processingCtx.fillText('AFTER', 270, 78);
+            processingCtx.textAlign = 'left';
+            
+            // Progress indicator
+            processingCtx.fillStyle = '#fff';
+            processingCtx.font = '9px Segoe UI';
+            processingCtx.fillText(`${Math.round(progress * 100)}% faster`, 110, 50);
+            
+            if (figurePosition < totalSteps) {
+                figurePosition++;
+            } else {
+                figurePosition = 0; // Loop animation
+            }
+            
+            requestAnimationFrame(drawProcessingChart);
+        }
+        
+        // Chart 3: Revenue Potential - Radial Progress
+        const revenueCanvas = document.getElementById('revenueChart');
+        const revenueCtx = revenueCanvas.getContext('2d');
+        
+        let revenueProgress = 0;
+        const targetProgress = 0.71; // 10.5/15 capacity
+        
+        function drawRevenueChart() {
+            revenueCtx.clearRect(0, 0, 280, 80);
+            
+            const centerX = 140;
+            const centerY = 40;
+            const radius = 30;
+            
+            // Background circle
+            revenueCtx.beginPath();
+            revenueCtx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            revenueCtx.strokeStyle = 'rgba(0, 168, 255, 0.2)';
+            revenueCtx.lineWidth = 8;
+            revenueCtx.stroke();
+            
+            // Progress arc
+            const currentProgress = Math.min(revenueProgress, targetProgress);
+            revenueCtx.beginPath();
+            revenueCtx.arc(centerX, centerY, radius, -Math.PI/2, -Math.PI/2 + (currentProgress * Math.PI * 2));
+            
+            const gradient = revenueCtx.createLinearGradient(centerX - radius, centerY, centerX + radius, centerY);
+            gradient.addColorStop(0, '#00A8FF');
+            gradient.addColorStop(0.5, '#1E90FF');
+            gradient.addColorStop(1, '#19FF94');
+            
+            revenueCtx.strokeStyle = gradient;
+            revenueCtx.lineWidth = 8;
+            revenueCtx.lineCap = 'round';
+            revenueCtx.shadowBlur = 20;
+            revenueCtx.shadowColor = '#00A8FF';
+            revenueCtx.stroke();
+            
+            // Center text
+            revenueCtx.shadowBlur = 0;
+            revenueCtx.fillStyle = '#fff';
+            revenueCtx.font = 'bold 16px Segoe UI';
+            revenueCtx.textAlign = 'center';
+            revenueCtx.fillText(Math.round(currentProgress * 100) + '%', centerX, centerY + 5);
+            
+            // Side bars (comparison)
+            const barData = [
+                { x: 50, height: 35, label: 'Old', color: '#FF6B6B' },
+                { x: 230, height: 60, label: 'New', color: '#19FF94' }
+            ];
+            
+            barData.forEach(bar => {
+                const currentHeight = Math.min(bar.height, (revenueProgress / targetProgress) * bar.height);
+                const y = 70 - currentHeight;
+                
+                const barGradient = revenueCtx.createLinearGradient(bar.x, y, bar.x, 70);
+                barGradient.addColorStop(0, bar.color);
+                barGradient.addColorStop(1, bar.color + '40');
+                
+                revenueCtx.fillStyle = barGradient;
+                revenueCtx.fillRect(bar.x, y, 12, currentHeight);
+                
+                revenueCtx.shadowBlur = 10;
+                revenueCtx.shadowColor = bar.color;
+                revenueCtx.strokeStyle = bar.color;
+                revenueCtx.lineWidth = 1;
+                revenueCtx.strokeRect(bar.x, y, 12, currentHeight);
+                
+                revenueCtx.shadowBlur = 0;
+                revenueCtx.fillStyle = '#fff';
+                revenueCtx.font = '9px Segoe UI';
+                revenueCtx.textAlign = 'center';
+                revenueCtx.fillText(bar.label, bar.x + 6, 78);
+            });
+            
+            if (revenueProgress < targetProgress) {
+                revenueProgress += 0.005; // Changed from 0.01 to 0.005 (slower)
+            }
+            requestAnimationFrame(drawRevenueChart);
+        }
+        
+        // Start all animations
+        drawConversionChart();
+        drawProcessingChart();
+        drawRevenueChart();
+
+        // Add some visual feedback
+        console.log('%c T.A.R.A.N.G. Demo Active', 'color: #003E7E; font-size: 20px; font-weight: bold;');
+        console.log('%c12 AI Agents coordinating to process your loan application', 'color: #0066CC; font-size: 14px;');
+    </script>
+</body>
+</html>
