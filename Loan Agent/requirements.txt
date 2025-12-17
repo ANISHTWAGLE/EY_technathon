@@ -1,0 +1,23 @@
+# Web Framework & Server
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart  # Required for UploadFile in Salary Slip API
+
+# HTTP Client
+requests>=2.31.0
+
+# Data Validation
+pydantic>=2.7.0
+pydantic[email]   # Required for EmailStr in CRM API
+
+# AI & LLM Orchestration (LangGraph Workflow)
+langgraph>=0.0.20
+langchain>=0.1.0
+langchain-core>=0.1.0
+langchain-google-genai>=1.0.0  # For ChatGoogleGenerativeAI
+
+# Google Gemini SDK (Salary Slip API)
+google-genai>=0.3.0  # For the new 'google.genai' import used in File 2
+
+# Optional but recommended for managing API keys
+python-dotenv

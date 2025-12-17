@@ -1,0 +1,655 @@
+{
+  "version": "2.0",
+  "last_updated": "2024-12-09",
+  "currency": "INR",
+  
+  "products": {
+    "personal_loan": {
+      "id": "PL001",
+      "name": "Personal Loan",
+      "category": "unsecured",
+      "description": "Flexible personal loan for any legitimate purpose",
+      "amount_range": {
+        "min": 50000,
+        "max": 2500000
+      },
+      "tenure_range": {
+        "min_months": 12,
+        "max_months": 60
+      },
+      "interest_rate": {
+        "base_rate": 12.5,
+        "min": 10.5,
+        "max": 18.0
+      },
+      "processing_fee": {
+        "type": "fixed",
+        "amount": 5000,
+        "gst_applicable": true
+      },
+      "features": [
+        "No collateral required",
+        "Quick approval in 24-48 hours",
+        "Flexible end-use",
+        "Minimal documentation",
+        "Part-payment allowed"
+      ],
+      "eligibility": {
+        "min_income": 25000,
+        "min_age": 21,
+        "max_age": 60,
+        "min_credit_score": 650,
+        "employment_types": ["salaried", "self_employed"]
+      },
+      "documents_required": [
+        "PAN Card",
+        "Aadhaar Card",
+        "Last 3 months salary slips",
+        "Last 6 months bank statements",
+        "Address proof"
+      ],
+      "prepayment_charges": {
+        "applicable": true,
+        "rate": 2.0,
+        "free_after_months": 12
+      }
+    },
+
+    "home_loan": {
+      "id": "HL001",
+      "name": "Home Loan",
+      "category": "secured",
+      "description": "Finance your dream home with attractive rates",
+      "amount_range": {
+        "min": 500000,
+        "max": 50000000
+      },
+      "tenure_range": {
+        "min_months": 60,
+        "max_months": 300
+      },
+      "interest_rate": {
+        "base_rate": 9.0,
+        "min": 8.5,
+        "max": 11.5
+      },
+      "processing_fee": {
+        "type": "percentage",
+        "rate": 0.5,
+        "min_amount": 10000,
+        "max_amount": 50000,
+        "gst_applicable": true
+      },
+      "features": [
+        "Up to 90% LTV (Loan to Value)",
+        "Tax benefits under Section 80C and 24(b)",
+        "Balance transfer facility",
+        "Top-up loan available",
+        "Flexible repayment options"
+      ],
+      "eligibility": {
+        "min_income": 50000,
+        "min_age": 23,
+        "max_age": 65,
+        "min_credit_score": 700,
+        "employment_types": ["salaried", "self_employed", "business"]
+      },
+      "documents_required": [
+        "PAN Card",
+        "Aadhaar Card",
+        "Last 6 months salary slips",
+        "Last 12 months bank statements",
+        "Property documents",
+        "ITR for last 2 years"
+      ],
+      "prepayment_charges": {
+        "applicable": false,
+        "rate": 0,
+        "free_after_months": 0
+      },
+      "special_conditions": {
+        "property_valuation_required": true,
+        "legal_verification_required": true,
+        "insurance_mandatory": true
+      }
+    },
+
+    "business_loan": {
+      "id": "BL001",
+      "name": "Business Loan",
+      "category": "secured/unsecured",
+      "description": "Fuel your business growth with flexible financing",
+      "amount_range": {
+        "min": 100000,
+        "max": 5000000
+      },
+      "tenure_range": {
+        "min_months": 12,
+        "max_months": 84
+      },
+      "interest_rate": {
+        "base_rate": 13.5,
+        "min": 11.0,
+        "max": 16.0
+      },
+      "processing_fee": {
+        "type": "percentage",
+        "rate": 2.0,
+        "min_amount": 10000,
+        "gst_applicable": true
+      },
+      "features": [
+        "Working capital support",
+        "Equipment financing",
+        "Business expansion funding",
+        "Flexible repayment schedules",
+        "Overdraft facility available"
+      ],
+      "eligibility": {
+        "min_business_vintage_months": 24,
+        "min_annual_turnover": 1000000,
+        "min_age": 25,
+        "max_age": 65,
+        "min_credit_score": 680,
+        "employment_types": ["self_employed", "business"]
+      },
+      "documents_required": [
+        "PAN Card",
+        "Aadhaar Card",
+        "Business registration documents",
+        "GST returns (last 12 months)",
+        "ITR for last 2 years",
+        "Last 12 months bank statements",
+        "Balance sheet and P&L statements",
+        "Business address proof"
+      ],
+      "prepayment_charges": {
+        "applicable": true,
+        "rate": 3.0,
+        "free_after_months": 24
+      }
+    },
+
+    "vehicle_loan_car": {
+      "id": "VL001",
+      "name": "Car Loan",
+      "category": "secured",
+      "description": "Drive your dream car with easy financing",
+      "amount_range": {
+        "min": 100000,
+        "max": 5000000
+      },
+      "tenure_range": {
+        "min_months": 12,
+        "max_months": 84
+      },
+      "interest_rate": {
+        "base_rate": 10.5,
+        "min": 9.0,
+        "max": 14.0
+      },
+      "processing_fee": {
+        "type": "percentage",
+        "rate": 2.5,
+        "min_amount": 5000,
+        "max_amount": 25000,
+        "gst_applicable": true
+      },
+      "features": [
+        "Up to 90% on-road price financing",
+        "New and used car loans",
+        "Quick approval",
+        "Insurance included",
+        "Flexible down payment"
+      ],
+      "eligibility": {
+        "min_income": 30000,
+        "min_age": 21,
+        "max_age": 65,
+        "min_credit_score": 650,
+        "employment_types": ["salaried", "self_employed"]
+      },
+      "documents_required": [
+        "PAN Card",
+        "Aadhaar Card",
+        "Last 3 months salary slips",
+        "Last 6 months bank statements",
+        "Vehicle proforma invoice",
+        "Address proof"
+      ],
+      "prepayment_charges": {
+        "applicable": true,
+        "rate": 4.0,
+        "free_after_months": 12
+      },
+      "special_conditions": {
+        "down_payment_min_percent": 10,
+        "insurance_mandatory": true,
+        "hypothecation_required": true
+      }
+    },
+
+    "vehicle_loan_two_wheeler": {
+      "id": "VL002",
+      "name": "Two-Wheeler Loan",
+      "category": "secured",
+      "description": "Affordable financing for your two-wheeler",
+      "amount_range": {
+        "min": 25000,
+        "max": 300000
+      },
+      "tenure_range": {
+        "min_months": 12,
+        "max_months": 48
+      },
+      "interest_rate": {
+        "base_rate": 11.0,
+        "min": 9.5,
+        "max": 15.0
+      },
+      "processing_fee": {
+        "type": "fixed",
+        "amount": 1500,
+        "gst_applicable": true
+      },
+      "features": [
+        "Up to 95% financing",
+        "Minimal documentation",
+        "Quick approval in 24 hours",
+        "Flexible tenure options"
+      ],
+      "eligibility": {
+        "min_income": 15000,
+        "min_age": 21,
+        "max_age": 60,
+        "min_credit_score": 600,
+        "employment_types": ["salaried", "self_employed"]
+      },
+      "documents_required": [
+        "PAN Card",
+        "Aadhaar Card",
+        "Income proof",
+        "Address proof",
+        "Vehicle proforma invoice"
+      ],
+      "prepayment_charges": {
+        "applicable": false,
+        "rate": 0
+      }
+    },
+
+    "education_loan_domestic": {
+      "id": "ED001",
+      "name": "Education Loan - Domestic",
+      "category": "secured/unsecured",
+      "description": "Fund your education dreams in India",
+      "amount_range": {
+        "min": 50000,
+        "max": 2000000
+      },
+      "tenure_range": {
+        "min_months": 60,
+        "max_months": 180
+      },
+      "interest_rate": {
+        "base_rate": 10.5,
+        "min": 9.5,
+        "max": 13.5
+      },
+      "processing_fee": {
+        "type": "percentage",
+        "rate": 1.0,
+        "max_amount": 10000,
+        "gst_applicable": true
+      },
+      "features": [
+        "Covers tuition fees and living expenses",
+        "Moratorium period during study + 6 months",
+        "Tax benefits under Section 80E",
+        "Simple interest during moratorium",
+        "Parent/guardian as co-borrower"
+      ],
+      "eligibility": {
+        "min_age": 16,
+        "max_age": 35,
+        "min_credit_score": 650,
+        "admission_confirmation_required": true,
+        "co_borrower_required": true
+      },
+      "documents_required": [
+        "PAN Card (student and co-borrower)",
+        "Aadhaar Card",
+        "Admission letter",
+        "Fee structure from institute",
+        "Academic records",
+        "Income proof of co-borrower",
+        "Collateral documents (if applicable)"
+      ],
+      "prepayment_charges": {
+        "applicable": false,
+        "rate": 0
+      },
+      "special_conditions": {
+        "moratorium_period_months": 6,
+        "covers_tuition": true,
+        "covers_living_expenses": true,
+        "covers_equipment": true
+      }
+    },
+
+    "education_loan_international": {
+      "id": "ED002",
+      "name": "Education Loan - International",
+      "category": "secured",
+      "description": "Study abroad with comprehensive financial support",
+      "amount_range": {
+        "min": 1000000,
+        "max": 10000000
+      },
+      "tenure_range": {
+        "min_months": 84,
+        "max_months": 180
+      },
+      "interest_rate": {
+        "base_rate": 11.0,
+        "min": 10.0,
+        "max": 14.0
+      },
+      "processing_fee": {
+        "type": "percentage",
+        "rate": 1.0,
+        "max_amount": 50000,
+        "gst_applicable": true
+      },
+      "features": [
+        "Covers tuition, travel, and living expenses",
+        "Moratorium period during study + 12 months",
+        "Collateral-based high loan amount",
+        "Forex card facility",
+        "Study visa assistance"
+      ],
+      "eligibility": {
+        "min_age": 18,
+        "max_age": 35,
+        "min_credit_score": 700,
+        "admission_confirmation_required": true,
+        "co_borrower_required": true,
+        "collateral_required": true
+      },
+      "documents_required": [
+        "PAN Card (student and co-borrower)",
+        "Aadhaar Card",
+        "Admission letter from foreign university",
+        "Fee structure and cost breakdown",
+        "Academic records",
+        "IELTS/TOEFL/GRE scores",
+        "Income proof of co-borrower",
+        "Collateral documents",
+        "Passport"
+      ],
+      "prepayment_charges": {
+        "applicable": false,
+        "rate": 0
+      },
+      "special_conditions": {
+        "moratorium_period_months": 12,
+        "covers_tuition": true,
+        "covers_living_expenses": true,
+        "covers_travel": true,
+        "covers_equipment": true,
+        "collateral_mandatory": true
+      }
+    },
+
+    "gold_loan": {
+      "id": "GL001",
+      "name": "Gold Loan",
+      "category": "secured",
+      "description": "Instant loan against gold jewelry",
+      "amount_range": {
+        "min": 10000,
+        "max": 10000000
+      },
+      "tenure_range": {
+        "min_months": 3,
+        "max_months": 36
+      },
+      "interest_rate": {
+        "base_rate": 9.5,
+        "min": 7.5,
+        "max": 12.0
+      },
+      "processing_fee": {
+        "type": "percentage",
+        "rate": 1.0,
+        "max_amount": 5000,
+        "gst_applicable": true
+      },
+      "features": [
+        "Instant disbursement within 30 minutes",
+        "Up to 75% of gold value",
+        "Minimal documentation",
+        "Flexible repayment - EMI or bullet payment",
+        "Safe custody of gold",
+        "Part-release facility"
+      ],
+      "eligibility": {
+        "min_age": 18,
+        "max_age": 75,
+        "min_credit_score": 0,
+        "employment_types": ["any"]
+      },
+      "documents_required": [
+        "PAN Card",
+        "Aadhaar Card",
+        "Address proof",
+        "Gold jewelry with purity certificate"
+      ],
+      "prepayment_charges": {
+        "applicable": false,
+        "rate": 0
+      },
+      "special_conditions": {
+        "ltv_ratio": 75,
+        "minimum_gold_purity": "18 karat",
+        "valuation_required": true,
+        "insurance_included": true
+      }
+    },
+
+    "property_loan": {
+      "id": "PL002",
+      "name": "Loan Against Property",
+      "category": "secured",
+      "description": "Unlock the value of your property",
+      "amount_range": {
+        "min": 500000,
+        "max": 50000000
+      },
+      "tenure_range": {
+        "min_months": 60,
+        "max_months": 180
+      },
+      "interest_rate": {
+        "base_rate": 10.0,
+        "min": 9.0,
+        "max": 13.0
+      },
+      "processing_fee": {
+        "type": "percentage",
+        "rate": 1.5,
+        "min_amount": 15000,
+        "max_amount": 75000,
+        "gst_applicable": true
+      },
+      "features": [
+        "High loan amount up to 65% of property value",
+        "Flexible end-use",
+        "Long tenure options",
+        "Competitive interest rates",
+        "Retain property ownership"
+      ],
+      "eligibility": {
+        "min_income": 50000,
+        "min_age": 23,
+        "max_age": 70,
+        "min_credit_score": 700,
+        "employment_types": ["salaried", "self_employed", "business"],
+        "property_types": ["residential", "commercial"]
+      },
+      "documents_required": [
+        "PAN Card",
+        "Aadhaar Card",
+        "Income proof",
+        "Last 12 months bank statements",
+        "Property documents",
+        "Property valuation report",
+        "ITR for last 2 years"
+      ],
+      "prepayment_charges": {
+        "applicable": true,
+        "rate": 2.0,
+        "free_after_months": 24
+      },
+      "special_conditions": {
+        "ltv_ratio": 65,
+        "property_valuation_required": true,
+        "legal_verification_required": true,
+        "mortgage_creation_required": true
+      }
+    },
+
+    "msme_loan": {
+      "id": "MS001",
+      "name": "MSME Loan",
+      "category": "secured/unsecured",
+      "description": "Special loan for Micro, Small & Medium Enterprises",
+      "amount_range": {
+        "min": 100000,
+        "max": 10000000
+      },
+      "tenure_range": {
+        "min_months": 12,
+        "max_months": 84
+      },
+      "interest_rate": {
+        "base_rate": 12.0,
+        "min": 10.5,
+        "max": 15.0
+      },
+      "processing_fee": {
+        "type": "percentage",
+        "rate": 1.5,
+        "min_amount": 5000,
+        "gst_applicable": true
+      },
+      "features": [
+        "Government-backed schemes available",
+        "Collateral-free loans up to ₹10 lakhs",
+        "Working capital and term loan",
+        "Machinery purchase financing",
+        "CGTMSE coverage available"
+      ],
+      "eligibility": {
+        "min_business_vintage_months": 12,
+        "min_annual_turnover": 500000,
+        "min_age": 21,
+        "max_age": 65,
+        "min_credit_score": 650,
+        "employment_types": ["self_employed", "business"],
+        "msme_registration_required": true
+      },
+      "documents_required": [
+        "PAN Card",
+        "Aadhaar Card",
+        "MSME/Udyam registration",
+        "Business registration documents",
+        "GST returns",
+        "ITR for last 2 years",
+        "Last 12 months bank statements",
+        "Financial statements",
+        "Project report (for new projects)"
+      ],
+      "prepayment_charges": {
+        "applicable": true,
+        "rate": 2.0,
+        "free_after_months": 12
+      },
+      "special_conditions": {
+        "cgtmse_coverage_available": true,
+        "subsidy_schemes_applicable": true,
+        "collateral_free_upto": 1000000
+      }
+    }
+  },
+
+  "rate_adjustments": {
+    "credit_score_impact": {
+      "750+": 0.0,
+      "700-749": 0.5,
+      "650-699": 1.5,
+      "600-649": 2.5,
+      "below_600": 3.5
+    },
+    "employment_type_impact": {
+      "salaried": 0.0,
+      "self_employed": 0.5,
+      "business": 1.0
+    },
+    "tenure_impact": {
+      "short_term_12_24": -0.25,
+      "medium_term_24_60": 0.0,
+      "long_term_60_plus": 0.25
+    },
+    "existing_customer": {
+      "new_customer": 0.0,
+      "existing_good_history": -0.5,
+      "existing_excellent_history": -1.0
+    }
+  },
+
+  "promotions": {
+    "active": true,
+    "campaigns": [
+      {
+        "id": "FESTIVE2024",
+        "name": "Festive Season Offer",
+        "discount_rate": 0.5,
+        "applicable_products": ["personal_loan", "vehicle_loan_car", "home_loan"],
+        "valid_from": "2024-12-01",
+        "valid_until": "2024-12-31",
+        "conditions": "Processing fee waived for loans above ₹5 lakhs"
+      },
+      {
+        "id": "WOMEN2024",
+        "name": "Women Borrower Special",
+        "discount_rate": 0.25,
+        "applicable_products": ["home_loan", "vehicle_loan_car"],
+        "valid_from": "2024-01-01",
+        "valid_until": "2024-12-31",
+        "conditions": "For women co-borrowers or sole borrowers"
+      }
+    ]
+  },
+
+  "charges": {
+    "late_payment_penalty": {
+      "type": "percentage",
+      "rate": 2.0,
+      "max_amount": 5000
+    },
+    "bounce_charges": {
+      "emi_bounce": 500,
+      "cheque_bounce": 750
+    },
+    "documentation_charges": {
+      "legal_verification": 2500,
+      "property_valuation": 3000,
+      "stamp_duty": "as_applicable"
+    },
+    "conversion_charges": {
+      "floating_to_fixed": 0.5,
+      "fixed_to_floating": 0.25
+    }
+  }
+}
